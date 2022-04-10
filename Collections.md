@@ -69,7 +69,7 @@ const product = new Product({id})
 await product.find();
 
 // this should include the found product
-console.log(product._snapshot())
+console.log(product._snapshot)
 
 // update the instance with the data you want to save to the collection
 product.set(req.body);
