@@ -2,21 +2,13 @@
 ## Create a collection
 collections / product.ts
 ```typescript
-import { Collection, field } from '@cyberthy/s3-db';
-
-export type IProduct = {
-  id: string;
-  name: string;
-};
-
 export class Product extends Collection<IProduct> {
-  @field()
-  id: string;
-
-  @field()
-  name: string;
+  fieldMap: FieldMap = {
+    name: {
+      type: FieldTypes.String,
+    },
+  };
 }
-
 ```
 
 <br />
@@ -34,7 +26,7 @@ const product = new Product({
 
 await product.save();
 
-console.log(product.toJSON());
+console.log(product._snapshot);
 ```
 
 <br />
@@ -77,7 +69,7 @@ const product = new Product({id})
 await product.find();
 
 // this should include the found product
-console.log(product.toJSON())
+console.log(product._snapshot())
 
 // update the instance with the data you want to save to the collection
 product.set(req.body);
@@ -87,7 +79,7 @@ await product.save();
 
 
 // return your product with updated values
-return product.toJSON()
+return product.snapshot()
 ```
 
 
