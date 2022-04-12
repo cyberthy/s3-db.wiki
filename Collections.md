@@ -2,9 +2,17 @@
 ## Create a collection
 collections / product.ts
 ```typescript
+import {Collection, Field, FieldType} from '@cyberthy/s3-db';
+import IProduct from './types';
+
 export class Product extends Collection<IProduct> {
   @Field()
   name: string;
+
+  @Field({
+    type: FieldType.String
+  })
+  description: string;
 }
 ```
 
