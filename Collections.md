@@ -3,11 +3,8 @@
 collections / product.ts
 ```typescript
 export class Product extends Collection<IProduct> {
-  fieldMap: FieldMap = {
-    name: {
-      type: FieldTypes.String,
-    },
-  };
+  @Field()
+  name: string;
 }
 ```
 
